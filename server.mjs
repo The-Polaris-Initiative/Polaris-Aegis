@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = import.meta.url.endsWith('/[eval1]') ? process.cwd() : path.dirname(fileURLToPath(import.meta.url));
-const routes = { '/llms.txt': 'llms.txt', '/robots.txt': 'robots.txt', '/': 'index.html', '/index.html': 'index.html', '/styles.css': 'styles.css', '/app.js': 'app.js', '/refinement.css': 'refinement.css', '/design.css': 'design.css', '/assets/aegis-studio.webp': 'assets/aegis-studio.webp', '/assets/aegis-studio-small.webp': 'assets/aegis-studio-small.webp', '/assets/oversight-folios.webp': 'assets/oversight-folios.webp', '/assets/oversight-folios-small.webp': 'assets/oversight-folios-small.webp' };
+const routes = { '/assets/polaris-compass.svg': 'assets/polaris-compass.svg', '/llms.txt': 'llms.txt', '/robots.txt': 'robots.txt', '/': 'index.html', '/index.html': 'index.html', '/styles.css': 'styles.css', '/app.js': 'app.js', '/refinement.css': 'refinement.css', '/design.css': 'design.css', '/assets/aegis-studio.webp': 'assets/aegis-studio.webp', '/assets/aegis-studio-small.webp': 'assets/aegis-studio-small.webp', '/assets/oversight-folios.webp': 'assets/oversight-folios.webp', '/assets/oversight-folios-small.webp': 'assets/oversight-folios-small.webp' };
 const pages = { '/': ['home', '', ''], '/product': ['product','The product.','Vendor records, agreements and risk reviews, connected.'], '/demo': ['demo','Explore Aegis.','An interactive product preview with illustrative records.'], '/pricing': ['pricing','Pricing.','One onboarding fee and one monthly subscription. Preview only.'], '/help': ['help','Help & questions.','Clear answers about the current product and its limits.'], '/signup': ['signup','Your clinic.','Explore the account questionnaire. Registration is not yet open.'], '/about': ['about','Behind Aegis.','Built by Pavitr Kunadia.'] };
 http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname.replace(/\/$/, '') || '/';
@@ -14,7 +14,7 @@ http.createServer((req, res) => {
   if (!file) { res.writeHead(404); res.end('Not found'); return; }
   fs.readFile(path.join(root, file), (err, data) => {
     if (err) { res.writeHead(500); res.end('Unable to load file'); return; }
-    const type = file.endsWith('.txt') ? 'text/plain; charset=utf-8' : file.endsWith('.webp') ? 'image/webp' : file.endsWith('.css') ? 'text/css' : file.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8';
+    const type = file.endsWith('.svg') ? 'image/svg+xml' : file.endsWith('.txt') ? 'text/plain; charset=utf-8' : file.endsWith('.webp') ? 'image/webp' : file.endsWith('.css') ? 'text/css' : file.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8';
     res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" });
     if(page){
       let html=data.toString().replace('<body>',`<body data-page="${page[0]}">`);
