@@ -1,0 +1,20 @@
+# Polaris Aegis
+
+> Polaris Aegis is a vendor-oversight product preview built solely by Pavitr Kunadia, covering vendor records, agreements and risk reviews.
+
+Registration and checkout are not open. Accounts will be required for application access. The interactive demo uses fictional records; changes remain in the current page and do not update the application. No patient information belongs in the preview.
+
+The base plan is shown at $100 per month plus a $125 one-time onboarding fee. Aegis Pro is coming soon at $175 per month plus a $125 onboarding fee. NorthStar AI with a user-provided provider key, multi-location setup, combined location reports, staff access by location and review reminders are planned Pro features, not currently available capabilities.
+
+## Product information
+
+- [Home](/): Product introduction.
+- [Product](/product): Vendor records, agreements, assessments and review workflow.
+- [Pricing](/pricing): Base tools, planned Pro features, prices and availability limits.
+- [Help](/help): Answers about access, data limits and the preview.
+
+## Optional
+
+- [Interactive demo](/demo): Fictional vendor records with local review controls; not a production application.
+- [Questionnaire preview](/signup): Illustrative clinic questionnaire; does not create an account.
+- [About](/about): Pavitr's purpose, background and the project's current stage.

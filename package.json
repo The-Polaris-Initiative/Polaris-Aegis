@@ -1,0 +1,12 @@
+{
+  "name": "polaris-aegis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Polaris Aegis website preview",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
