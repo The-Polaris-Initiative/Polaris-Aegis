@@ -43,3 +43,6 @@ Read `AGENTS.md` and `design.md` before changes. The master repository's verifie
 ## Verification boundary
 
 TypeScript, production rendering and domain/storage tests are required before release. Browser checks at 390, 768 and 1440 pixels, keyboard interactions and the integrated server entrance are separate release checks. Passing unit tests alone is not visual approval.
+
+## Standalone Vercel hosting
+`vercel.json` packages the website, workspace, existing legal pages and signed agreement entrance into `.deploy`. Root redirects to `/products/aegis/`; existing paths remain compatible. Configure a server-only POLARIS_ENTRY_SECRET. `hosting/` is a versioned snapshot of master entrance/legal support; refresh it from the master when policies or shared entrance source change. The standalone origin has separate browser demo storage from Initiative; export/import backups to transfer synthetic work.
