@@ -1,12 +1,30 @@
 {
   "name": "polaris-aegis",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Polaris Aegis website preview",
+  "type": "module",
   "scripts": {
-    "start": "node server.mjs"
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && vite build --ssr src/server.tsx --outDir .render && node scripts/prerender.mjs",
+    "preview": "node scripts/preview.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
   }
 }
