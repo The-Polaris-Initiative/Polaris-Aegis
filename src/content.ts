@@ -1,5 +1,23 @@
 export const base='/products/aegis';
 export const nav=[{label:'Product',path:'product'},{label:'Pricing',path:'pricing'},{label:'About',path:'about'},{label:'Help',path:'help'}];
+export const homeCopy={
+ heading:['Practice work.','In clear view.'],
+ introduction:'Bring the agreement, the payment and the next decision into one connected review.',
+ primary:'Open the workspace',secondary:'Try the workbench',
+ purposeHeading:['The details stay','connected.'],
+ purposeBody:'A fee schedule becomes a comparison. A missing document becomes a next step. The context stays with the work, so people can make the decision.',
+};
+export const workbenchStages=[
+ {id:'contracts',label:'Contracts',caption:'The source of the terms',title:'Start with the agreement.',description:'Change a demo rate. See the payment comparison update from the same terms.'},
+ {id:'revenue',label:'Revenue',caption:'The difference to review',title:'Trace the payment difference.',description:'Compare the contract with the reported allowed amount, then check the evidence.'},
+ {id:'enrollment',label:'Enrollment',caption:'The missing evidence',title:'Make the next step explicit.',description:'Complete the illustrative checklist before recording a submission or approval.'},
+ {id:'risk',label:'Risk',caption:'The review behind the record',title:'Keep the evidence close.',description:'Check the vendor agreement and record a person’s review of the finding.'},
+] as const;
+export const reviewPrinciples=[
+ {title:'Read the source.',body:'The fee schedule and agreement version remain visible.',path:'contracts'},
+ {title:'Compare the record.',body:'Modeled differences stay separate from verified cash.',path:'revenue'},
+ {title:'Own the next step.',body:'Evidence, responsibility and review move together.',path:'risk'},
+];
 export const pages=['home','product','demo','pricing','help','signup','about','workspace'];
 export const titles={home:'Clarity behind care',product:'The Aegis workflow',demo:'Explore the demonstration',pricing:'Plans in perspective',help:'Aegis help',signup:'Explore Aegis',about:'Why Aegis exists',workspace:'Practice workspace'};
 export const disciplines=[
