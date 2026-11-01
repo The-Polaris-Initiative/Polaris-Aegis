@@ -105,3 +105,11 @@ body[data-page=demo] .aegis-page-heading h1{font-size:clamp(38px,4vw,58px)}
 
 body[data-page=home] .a-story-bridge{border-top:0}
 body[data-page=demo] main>.hero{display:none}
+
+/* Evidence-led composition: a photographic field and a compact working index. */
+.a-studio-art img{filter:grayscale(1)}.a-studio-copy h1{letter-spacing:-.065em;line-height:1.02}.a-action{border-radius:3px;transition:transform .3s cubic-bezier(.4,0,.2,1),background-color .3s,border-color .3s}.a-action:hover{transform:translateY(-2px)}
+.a-story-bridge{padding-block:72px;gap:40px}.a-story-bridge>p:last-child{line-height:1.8;max-width:48ch}
+.workflow-interactive .a-preparation-intro{position:static}.workflow-interactive .a-preparation-chapters{min-height:340px}.workflow-interactive .a-preparation-chapters article{min-height:340px;padding:40px;border:1px solid #d8d8d5;background:#f4f4f0}.workflow-interactive .a-preparation-chapters article[hidden]{display:none!important}
+.workflow-interactive .a-preparation-nav a{min-height:48px;padding:14px 0;transition:padding .3s cubic-bezier(.4,0,.2,1)}.workflow-interactive .a-preparation-nav a[aria-selected=true]{padding-left:12px;color:#111;border-bottom-color:#111}.workflow-interactive .a-preparation-chapters h3{font-size:clamp(30px,3vw,44px);letter-spacing:-.045em;line-height:1.12}.workflow-interactive .a-preparation-chapters p{max-width:42ch;line-height:1.8}
+@media(max-width:700px){.a-story-bridge{padding-block:48px}.workflow-interactive .a-preparation-chapters article{padding:24px;min-height:320px}.workflow-interactive .a-preparation-chapters{min-height:320px}}
+@media(prefers-reduced-motion:reduce){.a-action,.workflow-interactive .a-preparation-nav a{transition:none}.a-action:hover{transform:none}}

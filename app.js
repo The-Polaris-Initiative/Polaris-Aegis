@@ -232,7 +232,7 @@ function updatePagePosition(){
   scrollFrame=0;
   const range=document.documentElement.scrollHeight-innerHeight;
   pageProgress.firstElementChild.style.transform='scaleX('+(range>0?Math.min(1,Math.max(0,scrollY/range)):0)+')';
-  if(preparation.length){
+  if(preparation.length&&!document.querySelector('.workflow-interactive')){
     const current=[...preparation].reverse().find(section=>section.getBoundingClientRect().top<innerHeight*.55)||preparation[0];
     preparationLinks.forEach(a=>{if(a.hash==='#'+current.id)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});
     const counter=document.querySelector('.a-preparation-position');if(counter)counter.textContent=String(preparation.indexOf(current)+1).padStart(2,'0')+' / 03';
@@ -289,4 +289,11 @@ if(document.body.dataset.page==='help'){
  function schedule(){if(!frame)frame=requestAnimationFrame(update);}
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();
  reduced.addEventListener('change',()=>{if(!reduced.matches)return;cancelAnimationFrame(frame);frame=0;animations.forEach(animation=>animation.cancel());atmosphere.remove();observer.disconnect();art?.style.removeProperty('translate');});
+})();
+
+// Progressive workflow chapters: without JavaScript every chapter stays readable.
+(()=>{const nav=document.querySelector('.a-preparation-nav'),chapters=[...document.querySelectorAll('[data-preparation]')];if(!nav||!chapters.length)return;
+const links=[...nav.querySelectorAll('a')];nav.setAttribute('role','tablist');let current=0;
+function select(index,focus=false){current=index;links.forEach((link,i)=>{link.setAttribute('role','tab');link.id='workflow-tab-'+i;link.setAttribute('aria-controls',chapters[i].id);link.setAttribute('aria-selected',String(i===index));link.tabIndex=i===index?0:-1;chapters[i].hidden=i!==index;chapters[i].setAttribute('role','tabpanel');chapters[i].setAttribute('aria-labelledby',link.id);chapters[i].tabIndex=0;});const count=document.querySelector('.a-preparation-position');if(count)count.textContent=String(index+1).padStart(2,'0')+' / '+String(chapters.length).padStart(2,'0');if(focus)links[index].focus();}
+links.forEach((link,index)=>{link.addEventListener('click',event=>{event.preventDefault();select(index);});link.addEventListener('keydown',event=>{let next=current;if(event.key==='ArrowDown'||event.key==='ArrowRight')next=(current+1)%links.length;else if(event.key==='ArrowUp'||event.key==='ArrowLeft')next=(current+links.length-1)%links.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=links.length-1;else return;event.preventDefault();select(next,true);});});nav.closest('.a-preparation').classList.add('workflow-interactive');select(0);
 })();
